@@ -45,6 +45,7 @@ Face-Generator/
 ├── app.py              # A small Flask server that serves the website
 ├── main.py             # Entry point for training or testing the model
 ├── model.py            # The DCGAN model, generator and discriminator
+├── Face_Generator_Kaggle.ipynb   # Kaggle notebook that trains the model step by step
 ├── ops.py              # Helper operations used by the model
 ├── utils.py            # Utility functions for saving images and logging
 ├── download.py         # Script to download and prepare the CelebA dataset
@@ -98,6 +99,10 @@ python main.py --dataset celebA --input_height=108 --crop
 ```
 
 Training saves sample images and checkpoints while it runs, so you can watch the faces slowly improve round after round.
+
+### Training on Kaggle
+
+If you do not want to set up a GPU environment yourself, the repository includes `Face_Generator_Kaggle.ipynb`, a ready to run Kaggle notebook with a full setup guide inside. Open a new notebook on Kaggle, import the file, switch the accelerator to a GPU and run the cells from top to bottom. It uses modern TensorFlow 2, downloads the CelebA dataset automatically and saves sample faces and checkpoints as it trains.
 
 ## Results
 
