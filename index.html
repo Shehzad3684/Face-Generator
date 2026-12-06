@@ -4,7 +4,10 @@
 
     <title>Face Generator</title>
 
-    <link href="css/main.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/main.css?v=2" rel="stylesheet">
 
 </head>
 
@@ -12,7 +15,7 @@
 
     <!-- Navigation -->
     <nav>
-        <a class="brand" href="#top">Face Generator</a>
+        <a class="brand" href="#top"><span class="dot"></span>Face Generator</a>
         <div class="links">
             <a href="#generate">Generate</a>
             <a href="#algorithm">Algorithm</a>
@@ -23,19 +26,23 @@
 
     <!-- Hero -->
     <header id="top" class="hero">
+        <span class="badge">DCGAN, trained on the CelebA dataset</span>
         <h1>Face Generator</h1>
-        <p>An AI that draws human faces using Deep Convolutional Generative Adversarial Networks.</p>
+        <p class="lead">An AI that draws human faces using Deep Convolutional Generative Adversarial Networks.</p>
         <p class="note">Every face on this page is generated and does not belong to a real person.</p>
-        <a class="button" href="#generate">Start generating</a>
+        <a class="btn primary" href="#generate">Start generating</a>
     </header>
 
     <!-- Image Generation -->
     <section id="generate">
         <h2>Image Generation</h2>
-        <p>Each pixel of the palette below represents one value of the random vector <b>z</b>. Paint the palette or click a generated face to copy its <b>z</b> back into the palette, then press Generate.</p>
+        <p class="lead">Each pixel of the palette represents one value of the random vector <b>z</b>. Paint the palette with the color swatches, or click any generated face to copy its <b>z</b> back into the palette.</p>
 
-        <div class="controls">
-            <canvas id="pixel" height="200" width="200"></canvas>
+        <div class="panel controls">
+            <div class="palette">
+                <canvas id="pixel" height="200" width="200"></canvas>
+                <span class="palette-label">The z vector</span>
+            </div>
             <div class="side">
                 <div class="colors">
                     <div class="color" data-color="#000000" style="background-color:#000000"></div>
@@ -44,8 +51,9 @@
                     <div class="color" data-color="#CCCCCC" style="background-color:#CCCCCC"></div>
                     <div class="color" data-color="#FFFFFF" style="background-color:#FFFFFF"></div>
                 </div>
-                <button type="button" class="draw">Generate</button>
-                <button type="button" class="shuffle">Random face</button>
+                <button type="button" class="draw btn primary">Generate</button>
+                <button type="button" class="shuffle btn ghost">Random face</button>
+                <p class="hint">Generation runs in your browser and may take a few seconds.</p>
             </div>
         </div>
 
@@ -55,19 +63,25 @@
     <!-- Algorithm -->
     <section id="algorithm">
         <h2>Algorithm</h2>
-        <p>The core of Face Generator is a <a href="https://www.tensorflow.org/tutorials/generative/dcgan" target="_blank" rel="noopener">DCGAN</a>, a Generative Adversarial Network built from convolutional layers. It is made of two networks that compete against each other:</p>
-        <ul>
-            <li><b>Generator (G)</b> turns a random vector <b>z</b> into a face image.</li>
-            <li><b>Discriminator (D)</b> decides whether an image is a real photo or a generated one.</li>
-        </ul>
-        <p>Each time the Discriminator gets better at spotting fakes, the Generator gets better at fooling it. This competition is called <a href="https://en.wikipedia.org/wiki/Adversarial_machine_learning" target="_blank" rel="noopener">adversarial learning</a>.</p>
+        <p class="lead">The core of Face Generator is a <a href="https://www.tensorflow.org/tutorials/generative/dcgan" target="_blank" rel="noopener">DCGAN</a>, a Generative Adversarial Network built from convolutional layers.</p>
+        <div class="cards">
+            <div class="card">
+                <h3>Generator</h3>
+                <p>Takes a vector of random noise and tries to turn it into a face image.</p>
+            </div>
+            <div class="card">
+                <h3>Discriminator</h3>
+                <p>Looks at an image and decides whether it is a real photo or a generated one.</p>
+            </div>
+        </div>
+        <p>The two networks compete: every time the Discriminator gets better at spotting fakes, the Generator gets better at fooling it. This competition is called <a href="https://en.wikipedia.org/wiki/Adversarial_machine_learning" target="_blank" rel="noopener">adversarial learning</a>.</p>
         <img class="diagram" src="img/dcgan_algo.png" alt="DCGAN architecture">
     </section>
 
     <!-- Results -->
     <section id="results">
         <h2>Results</h2>
-        <p>The model was trained on the CelebA dataset with TensorFlow. The images below were produced by changing ten different values of <b>z</b> from -1 to 1, which changes traits such as smiling, glasses, hair and background.</p>
+        <p class="lead">The model was trained on the CelebA dataset with TensorFlow. The faces below were produced by changing ten values of <b>z</b> from -1 to 1, which changes traits such as smiling, glasses, hair and background.</p>
         <div class="gallery">
             <img src="img/change1.png" alt="Generated face sample">
             <img src="img/change2.png" alt="Generated face sample">
@@ -76,7 +90,7 @@
             <img src="img/change5.png" alt="Generated face sample">
             <img src="img/change6.png" alt="Generated face sample">
         </div>
-        <p>The image below is what the model draws when every value of <b>z</b> is set to 0, which is the average face it learned.</p>
+        <p>The image below is what the model draws when every value of <b>z</b> is 0, the average face it learned.</p>
         <div class="gallery">
             <img src="img/average.png" alt="Average generated face">
         </div>
@@ -85,7 +99,7 @@
     <!-- Classification Challenge -->
     <section id="challenge">
         <h2>Classification Challenge</h2>
-        <p>A small Turing test. Some of the faces below are real photos and some were generated by the model. Click an image to check if you guessed right.</p>
+        <p class="lead">A small Turing test. Some of the faces below are real photos and some were generated by the model. Click an image to check if you guessed right.</p>
         <div class="challenge">
             <figure class="face" data-answer="Real"><img src="img/t1.jpg" alt="Challenge face"></figure>
             <figure class="face" data-answer="Generated"><img src="img/f1.png" alt="Challenge face"></figure>
@@ -120,10 +134,10 @@
 
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-2.2.0.min.js"></script>
-    <script src="js/vendor/pixel.min.js"></script>
-    <script src="js/convnet.js"></script>
-    <script src="js/layers.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/vendor/pixel.min.js?v=2"></script>
+    <script src="js/convnet.js?v=2"></script>
+    <script src="js/layers.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
 
 </body>
 
